@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voithea · Desktop Companion</title>
+  <meta name="description" content="Voithea is a desktop companion. Scroll to see its music, email, reminders, host monitoring and streamer dock.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Gooey filter that makes the eyes and blob merge like liquid -->
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <filter id="gooF" x="-100%" y="-100%" width="300%" height="300%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b"/>
+        <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 25 -11" result="g"/>
+        <feComposite in="SourceGraphic" in2="g" operator="atop"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top">Voithea</a>
+    <span class="chapter" id="chapter" aria-live="polite"></span>
+  </header>
+
+  <main id="stage">
+    <div id="sticky">
+
+      <!-- Scene 1: title, the blob becomes the dot on the i -->
+      <section class="copy center" id="intro" data-k="1">
+        <h1 class="title" aria-label="Voithea">Vo<span class="ti" id="ti">&#305;<span class="bl" id="base"></span></span>thea</h1>
+        <p class="lede">A desktop companion that uses a Groq API key as its brain.</p>
+        <div class="hint">
+          <span>Scroll to explore features</span>
+          <svg class="chev" width="16" height="26" viewBox="0 0 16 26" aria-hidden="true"><path d="M8 2v20M2 16l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </section>
+
+      <!-- Scene 2: music, face on the left, text on the right -->
+      <section class="copy side right" data-k="2">
+        <p class="eyebrow">02 · Music</p>
+        <h2>Plays music from <em>YouTube</em>.</h2>
+        <p>Voi can play music through the YouTube API, so a vast library is one request away.</p>
+        <div class="chips"><span class="chip">YouTube API</span><span class="chip">Vast library</span></div>
+      </section>
+
+      <!-- Scene 3: surprised face on the right, text on the left -->
+      <section class="copy side left" data-k="3">
+        <p class="eyebrow">03 · Email</p>
+        <h2>Keeps watch on your <em>inbox</em>.</h2>
+        <p>Voi can notify you about new emails across up to two Gmail accounts. It doesn't need full Gmail access. It works through tools you define with Apps Script and the Gmail API.</p>
+        <div class="chips"><span class="chip">Up to 2 Gmail accounts</span><span class="chip">Apps Script</span><span class="chip">Gmail API</span></div>
+      </section>
+
+      <!-- Scene 4: sleeping face on the left, text on the right -->
+      <section class="copy side right" data-k="4">
+        <p class="eyebrow">04 · Reminders</p>
+        <h2>Reminders and <em>timers</em>.</h2>
+        <p>Voi can set reminders and start timers, so you can stop keeping every deadline in your head.</p>
+        <div class="chips"><span class="chip">Reminders</span><span class="chip">Timers</span></div>
+      </section>
+
+      <!-- Scene 5: talking face on the right, text on the left -->
+      <section class="copy side left" data-k="5">
+        <p class="eyebrow">05 · Host</p>
+        <h2>Host monitoring and a <em>streamer dock</em>.</h2>
+        <p>A small host agent script runs on your PC. It lets Voi act as a streamer dock and keep an eye on the machine it runs on.</p>
+        <div class="chips"><span class="chip">Host agent script</span><span class="chip">Streamer dock</span><span class="chip">Host monitoring</span></div>
+      </section>
+
+      <!-- Scene 6: desktop drawing, eyes sit in the tower box -->
+      <section class="copy center" id="desk" data-k="6">
+        <p class="eyebrow">06 · Desktop</p>
+        <svg viewBox="0 0 720 420" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true">
+          <rect class="ln" x="60" y="20" width="520" height="300" rx="14"/>
+          <rect class="ln" x="80" y="40" width="480" height="260" rx="6" stroke-opacity=".4"/>
+          <rect class="ln" x="300" y="320" width="60" height="50"/>
+          <rect class="ln" x="230" y="370" width="200" height="16" rx="4"/>
+          <rect id="box" class="ln" x="600" y="300" width="110" height="90" rx="10"/>
+        </svg>
+        <p class="caption">Voi is an all-in-one compact desktop companion.</p>
+      </section>
+
+      <!-- Scene 7: download, huge eyes rise from the bottom edge -->
+      <section class="copy final" id="final" data-k="7">
+        <p class="eyebrow">07 · Download</p>
+        <h2>Get Voi on your <em>desktop</em>.</h2>
+        <p>Download it now from my GitHub <a id="repo" href="#" rel="noopener">repository</a>.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Voi itself, layered above the cursor lens so the eyes stay cyan -->
+  <svg id="voi" aria-hidden="true">
+    <g id="rot">
+      <g id="goo" filter="url(#gooF)" fill="#00ffff">
+        <ellipse id="eL" cx="0" cy="0" rx="10" ry="20"/>
+        <ellipse id="eR" cx="0" cy="0" rx="10" ry="20"/>
+        <circle id="d1" cx="0" cy="0" r="0" opacity="0"/>
+        <circle id="d2" cx="0" cy="0" r="0" opacity="0"/>
+      </g>
+      <ellipse id="mouth" cx="0" cy="0" rx="0" ry="0" fill="#00ffff" opacity="0"/>
+      <rect id="bL" x="0" y="0" width="0" height="0" rx="0" fill="#00ffff" opacity="0"/>
+      <rect id="bR" x="0" y="0" width="0" height="0" rx="0" fill="#00ffff" opacity="0"/>
+    </g>
+    <text id="z1" x="0" y="0" font-size="20" opacity="0" fill="#00ffff">z</text>
+    <text id="n1" x="0" y="0" font-size="20" opacity="0" fill="#00ffff">&#9834;</text>
+    <text id="n2" x="0" y="0" font-size="20" opacity="0" fill="#00ffff">&#9835;</text>
+  </svg>
+
+  <!-- Liquid glass cursor: inverts whatever is beneath it -->
+  <div id="lens" aria-hidden="true"><span class="lens-dot"></span></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
